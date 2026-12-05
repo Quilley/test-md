@@ -11,9 +11,9 @@ const {pathToFileURL}=require('node:url');
  try{
   const page=await browser.newPage({viewport:{width:1440,height:900}});
   await page.setContent(`<style>${theme}</style><main><section class="ihd-prose" style="width:448px"><p>A long label and a paragraph must adapt to the actual space available inside a desktop reading group. This example is intentionally wider than a phone viewport but narrower than the full page.</p></section><div class="ihd-visual" style="width:320px"><div class="ihd-flow"><div class="ihd-node"><span class="ihd-node-label">A deliberately long category label that must wrap instead of shrinking</span></div><span class="ihd-arrow">→</span><div class="ihd-node">Next step</div></div></div></main>`);
-  for(const [width,alignment] of [[447,'left'],[448,'left'],[449,'justify']]){
+  for(const width of [320,448,1200]){
    await page.locator('.ihd-prose').evaluate((el,width)=>el.style.width=width+'px',width);
-   assert.equal(await page.locator('p').evaluate(el=>getComputedStyle(el).textAlign),alignment,`Prose must adapt at actual ${width}px`);
+   assert.notEqual(await page.locator('p').evaluate(el=>getComputedStyle(el).textAlign),'justify',`Prose stays ragged at ${width}px`);
   }
   const nodes=await page.locator('.ihd-node').evaluateAll(nodes=>nodes.map(x=>x.getBoundingClientRect().toJSON()));
   assert(nodes[1].top>nodes[0].bottom,'A nested desktop visual must stack its nodes');

@@ -67,9 +67,7 @@ def assemble(source, faces=None, preview=False):
     faces = ROOT / 'assets/fonts.css' if bundled else faces
     notices = ''
     if bundled:
-        for name in ('newsreader', 'manrope', 'geist'):
-            notice = (ROOT / f'assets/fonts/LICENSE-{name}.txt').read_text()
-            notices += '/*\n' + notice + '\n*/\n'
+        notices = '/*\n' + (ROOT / 'assets/fonts/LICENSE.txt').read_text() + '\n*/\n'
     css = notices + font_css(faces) + '\n' + (ROOT / 'assets/theme.css').read_text()
     script = (ROOT / 'assets/reader.js').read_text()
     flag = '<meta name="ihd-font-use" content="private-mockup">\n' if preview else ''

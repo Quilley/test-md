@@ -6,7 +6,7 @@ State what the reader should understand or decide. The page should reveal the qu
 
 Use one title and a clear heading hierarchy. A deck adds context rather than repeating the title. Keep sustained text in the reading column and alternate prose with figures only where that helps the argument. Avoid filling a page with components just because they are available.
 
-Prose uses Newsreader 480 at 18px / 1.6. `.ihd-prose` switches narrow text groups to left alignment at 448px. In narrow left-aligned prose, keep whole words where possible and let unbreakable strings wrap. Inspect word spacing, not just box width. Retain whitespace that separates ideas; trim empty figure canvas and repeated framing. Captions, controls and lists are aligned left and use their own roles.
+Prose is Pagella at the fluid reading size and line height 1.5, ragged and never hyphenated. `.ihd-prose` marks a reading group. Keep whole words and let unbreakable strings wrap. Retain whitespace that separates ideas; trim empty figure canvas. Captions, controls and lists use their own roles.
 
 ## Optional long-document navigation
 
@@ -28,7 +28,7 @@ Review all generated screenshots. Automation cannot decide whether a plot makes 
 | Area | Acceptance |
 | --- | --- |
 | Reader task | The question, explanatory relationship and supported conclusion are visible without interaction |
-| Type | Actual fonts load; prose is 480/18px/1.6; labels and captions are readable |
+| Type | Actual fonts load; one weight; prose is 16 to 20px at 1.5, ragged; labels and captions are at least 14px |
 | Geometry | No page overflow, clipped text, colliding labels, cropped arrows or wasteful canvas |
 | Adaptation | 320, 390, 768, 1024 and 1440px; also 1279 and 1280px for the rail, narrow desktop containers and layout transition widths |
 | Figures | Every figure has a caption that states the takeaway and a text or table equivalent; series are told apart without shade; every graphic clears 3:1 on paper |

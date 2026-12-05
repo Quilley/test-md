@@ -2,24 +2,26 @@
 
 ## Offline assembly
 
-Use exactly one `<!-- ihd:styles -->` marker in the head and one `<!-- ihd:reader -->` marker before authored scripts. Run `python3 scripts/inline.py source.html result.html` from this package. It embeds shared CSS, reader, four bundled WOFF2 faces and OFL notices, expands `data-ihd-chart` placeholders through `scripts/chart.py`, preserves authored content and refuses overwrite.
+Use exactly one `<!-- ihd:styles -->` marker in the head and one `<!-- ihd:reader -->` marker before authored scripts. Run `python3 scripts/inline.py source.html result.html` from this package. It embeds shared CSS, reader, three bundled WOFF2 faces and their license notice, expands `data-ihd-chart` placeholders through `scripts/chart.py`, preserves authored content and refuses overwrite.
 
-For authorized custom faces, use `--font-css /absolute/fonts.css`. Define `IHD Serif`, `IHD Sans` and `IHD Mono` at their real weights/styles and include required notices. Local font URLs must stay beneath that CSS directory, use supported font formats and be at most 5MB per file. The legacy `--preview-fonts` flag remains an alias for the bundled fonts. Old custom family aliases remain fallbacks; trial fonts are not bundled.
+For authorized custom faces, use `--font-css /absolute/fonts.css`. Define `IHD Serif` and `IHD Sans` (and `IHD Mono` if code needs its own face) at their real weights/styles and include required notices. Local font URLs must stay beneath that CSS directory, use supported font formats and be at most 5MB per file. The legacy `--preview-fonts` flag remains an alias for the bundled fonts. Old custom family aliases remain fallbacks; trial fonts are not bundled.
 
 The helper rejects rendering dependencies left outside the file. Inline images, styles and scripts first. Ordinary external citation/navigation links are allowed. This helper assembles HTML; it is not a renderer, publisher or domain engine. Model code and data stay authored in the source.
 
 ## Two independent hosts
 
-The Codex installation is the maintenance source. Both hosts receive complete packages and resolve paths relative to their own skill directory. Normal usage never reads another host's directory or launches another host's CLI. Codex uses `$internal-html-design` with its explicit-invocation policy; Claude Code uses `/internal-html-design` with `disable-model-invocation: true`.
+The maintenance source is `skills/internal-html-design` in the Quilley/test-md repository. The bundled fonts are the site's own trimmed files; `assets/fonts/build-fonts.py` is the script that trims them. Both hosts receive complete packages and resolve paths relative to their own skill directory. Normal usage never reads another host's directory or launches another host's CLI. Codex uses `$internal-html-design` with its explicit-invocation policy; Claude Code uses `/internal-html-design` with `disable-model-invocation: true`.
 
-After editing the maintained package, run:
+After editing the repository copy, run from it, for each host that should change:
 
 ```sh
 python3 scripts/sync_hosts.py --target claude --check
 python3 scripts/sync_hosts.py --target claude
+python3 scripts/sync_hosts.py --target codex --check
+python3 scripts/sync_hosts.py --target codex
 ```
 
-The sync command resolves its source from its own location. `--target codex` also works from a standalone Claude package. `--destination /absolute/skill-directory` supports portable and isolated installations. Check mode is read-only: exit 0 means parity, 1 means drift, and 2 means an invalid request or unreadable package. Shared resources and the entrypoint body are compared by content; host invocation metadata is normalized.
+The sync command resolves its source from its own location, so it also works from a standalone installed package. `--destination /absolute/skill-directory` supports portable and isolated installations. Check mode is read-only: exit 0 means parity, 1 means drift, and 2 means an invalid request or unreadable package. Shared resources and the entrypoint body are compared by content; host invocation metadata is normalized.
 
 Write mode stages a full package, backs up an existing destination beneath `~/.local/share/internal-html-design/backups/<timestamp>/`, then replaces the destination. It rejects symlinked roots, source/target overlap and unexpected destination names. It does not edit host settings or install runtime dependencies. The included manifest records common file hashes and host identity; a package remains usable if the other installation is absent.
 

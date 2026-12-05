@@ -6,7 +6,7 @@ Use the starter as a shell, or omit its masthead/footer if they add no context. 
 
 ## Builds and continuous visuals
 
-A build can introduce a mechanism with a framed visual, then provide the explanation and controls below. Keep the hero primarily visual. Prefer a short caption; put extended method and teaching below it. Include the meaning in an accessible description and static prose; keep explanatory statistics and teaching steps in the explanation where they help.
+A build can introduce a mechanism with a visual on its panel, then provide the explanation and controls below. Keep the hero primarily visual. Prefer a short caption; put extended method and teaching below it. Include the meaning in an accessible description and static prose; keep explanatory statistics and teaching steps in the explanation where they help.
 
 For a continuous visual, use this lifecycle wrapper (see the catalogue for the complete orbit):
 
@@ -47,13 +47,21 @@ Guided steps are appropriate for an actual teaching sequence, independently of a
 
 Panels are direct children of the group. Every group has its own controls and state. Previous/Next move focus to the newly shown heading. “Read all steps” restores the whole explanation. Printing reveals every step. Preserve a readable static baseline for any model controls inside the sequence.
 
-## Landing pages and native scrolling
+## Landing pages
 
-A landing page can use a simple wordmark, centered opening statement, restrained section headings and a contact link. Preserve the requested copy and information hierarchy. The landing example includes optional patterns to demonstrate them; a page need not use every pattern.
+A landing page is one screen and nothing moves: the wordmark, one left-aligned paragraph without a heading, a small footnote link and three footer links. See the [landing example](../examples/source/landing.html).
 
-Add `data-ihd-landing` to the page container and `data-ihd-wordmark` to an optional `.ihd-wordmark`. The reader updates `--ihd-intro-progress` between 0 and 1 as the native scroll advances, then reverses it when scrolling back. The default wordmark moves slightly within its normal-flow space; text and sections remain available throughout. Geometry is cached on layout/font/viewport changes, and scroll work is scheduled once per animation frame. Reduced motion leaves the wordmark stationary.
+```html
+<div class="ihd-landing">
+  <h1 class="ihd-wordmark"><span>Field</span> <span>Notes</span></h1>
+  <main id="content">
+    <p>What this is, in a few sentences.<sup class="ihd-ref"><a href="https://example.invalid/about" aria-label="About the author">[1]</a></sup></p>
+  </main>
+  <footer class="ihd-landing-links"><a href="...">Projects</a><a href="...">Get in touch</a><a href="...">Notes</a></footer>
+</div>
+```
 
-Keep normal wheel, touch, keyboard, anchor and history behavior. Reading progress must never depend on a timer, locked gesture, forced scroll target or first-pass state. A wordmark is optional branding, not a mandatory introduction to every document.
+The wordmark is the only text in capitals. The middle link is the emphasised one. The `[1]` links to the author's page without showing its address. Use no `.ihd-page` wrapper, masthead, deck or animation. When the supplied material has entries or sections that cannot fit one screen, make a plain reading page with the document shell instead; never drop supplied content to fit.
 
 ## Contents rail
 

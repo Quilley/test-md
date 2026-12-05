@@ -14,11 +14,9 @@ const { measurePage } = require('../scripts/audit_layout.cjs');
 async function loadFonts(page) {
   await page.evaluate(async () => {
     await Promise.all([
-      document.fonts.load('480 18px "IHD Serif"'),
-      document.fonts.load('italic 480 18px "IHD Serif"'),
-      document.fonts.load('450 18px "IHD Sans"'),
-      document.fonts.load('550 20px "IHD Sans"'),
-      document.fonts.load('400 14px "IHD Mono"'),
+      document.fonts.load('18px "IHD Serif"'),
+      document.fonts.load('italic 18px "IHD Serif"'),
+      document.fonts.load('16px "IHD Sans"'),
     ]);
     await document.fonts.ready;
   });
@@ -84,7 +82,7 @@ async function contrastRatio(page, selector) {
         assert.deepEqual(quality.failures, [], `${name} at ${width}px: ${JSON.stringify(quality.failures)}`);
         const definedFonts = await page.evaluate(() => [...document.fonts].map(face => ({ family: face.family, status: face.status })));
         await page.screenshot({ path: path.join(output, `${name}-${width}.png`), fullPage: true });
-        for (const family of ['IHD Serif', 'IHD Sans', 'IHD Mono']) {
+        for (const family of ['IHD Serif', 'IHD Sans']) {
           assert(definedFonts.some(face => face.family.includes(family) && face.status === 'loaded'), `${name}: ${family} alias must load offline`);
         }
         assert.equal(await page.evaluate(() => document.documentElement.dataset.ihdTheme), 'light', 'Old appearance state is ignored.');
@@ -99,25 +97,27 @@ async function contrastRatio(page, selector) {
           return { family: style.fontFamily, size: parseFloat(style.fontSize), lineHeight: parseFloat(style.lineHeight) };
         });
         assert(body.family.includes('IHD Serif'), `${name}: body uses the serif alias`);
-        assert(Math.abs(body.size - 18) < .1, `${name}: body size is ${body.size}px`);
-        assert(Math.abs(body.lineHeight - 28.8) < .2, `${name}: body line height is ${body.lineHeight}px`);
-        assert.equal(await page.locator('body').evaluate(element => getComputedStyle(element).fontWeight), '480');
-        assert.equal(await page.locator('h1').evaluate(element => getComputedStyle(element).fontWeight), '400');
-        assert((await platformFonts(page, 'h1')).some(family => family.includes('Newsreader')), `${name}: heading must render with Newsreader`);
-        assert((await platformFonts(page, '.ihd-section.ihd-reading > p:not([class])')).some(family => family.includes('Newsreader')), `${name}: prose must render with Newsreader`);
-        assert.equal(await page.locator('h2').first().evaluate(element => getComputedStyle(element).fontWeight), '550');
-        assert((await platformFonts(page, 'h2')).some(family => family.includes('Manrope')), `${name}: section heading must render with Manrope`);
-        if (await page.locator('figcaption').count()) {
-          assert((await platformFonts(page, 'figcaption')).some(family => family.includes('Manrope')), `${name}: captions must render with Manrope`);
-        }
-        if (await page.locator('.ihd-eyebrow').count()) {
-          assert((await platformFonts(page, '.ihd-eyebrow')).some(family => family.includes('Manrope')), `${name}: labels must render with Manrope`);
+        // 15.1px plus a quarter of 1% of the width, from 16 to 20px, at line height 1.5
+        const size = Math.min(20, Math.max(16, 15.1 + width * .0025));
+        assert(Math.abs(body.size - size) < .1, `${name}: body size is ${body.size}px, expected ${size}`);
+        assert(Math.abs(body.lineHeight - size * 1.5) < .2, `${name}: body line height is ${body.lineHeight}px`);
+        const heavier = await page.evaluate(() => [...document.querySelectorAll('body, body *')].filter(el => getComputedStyle(el).fontWeight !== '400').map(el => el.tagName));
+        assert.deepEqual(heavier, [], `${name}: there is one weight`);
+        const rendersWith = async (selector, family) => {
+          if (!(await page.locator(selector).count())) return;
+          assert((await platformFonts(page, selector)).some(face => face.includes(family)), `${name}: ${selector} must render with ${family}`);
+        };
+        if (name === 'landing') {
+          await rendersWith('.ihd-wordmark > span', 'MMM Sans');
+          await rendersWith('main p', 'Pagella');
+          await rendersWith('.ihd-landing-links a', 'MMM Sans');
+        } else {
+          for (const selector of ['h1', '.ihd-section.ihd-reading > p:not([class])', 'h2']) await rendersWith(selector, 'Pagella');
+          for (const selector of ['figcaption', '.ihd-eyebrow']) await rendersWith(selector, 'MMM Sans');
         }
         if (name === 'component-catalogue') {
-          for (const [selector, family] of [['h2', 'Manrope'], ['figcaption', 'Manrope'], ['code', 'Geist Mono']]) {
-            assert(await page.locator(selector).count(), `Component catalogue includes ${selector}`);
-            assert((await platformFonts(page, selector)).some(name => name.includes(family)), `${selector} must render with ${family}`);
-          }
+          for (const selector of ['h2', 'figcaption', 'code']) assert(await page.locator(selector).count(), `Component catalogue includes ${selector}`);
+          assert((await page.locator('code').first().evaluate(el => getComputedStyle(el).fontFamily)).includes('monospace'), 'Code uses the monospace stack');
         }
         const contrastTargets = [];
         for (const selector of ['h1', 'main p', 'figcaption', 'button', 'summary', 'code']) {
@@ -202,41 +202,26 @@ async function contrastRatio(page, selector) {
           await motionContext.close();
         }
 
-        if (name === 'landing' && await page.locator('[data-ihd-landing]').count()) {
-          const intro = page.locator('[data-ihd-landing]');
-          assert(await page.locator('[data-ihd-wordmark]').count());
-          const progress = async () => Number(await intro.evaluate(element => getComputedStyle(element).getPropertyValue('--ihd-intro-progress').trim()));
-          await page.evaluate(() => scrollTo(0, 0));
-          await page.waitForTimeout(80);
-          const top = await progress();
-          await page.mouse.wheel(0, 400);
-          await page.waitForFunction(() => window.scrollY > 50);
-          assert((await progress()) > top, 'Native wheel scrolling advances the intro without a lock');
-          await page.keyboard.press('PageDown');
-          await page.waitForFunction(() => window.scrollY > 400);
-          await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-          await page.waitForTimeout(120);
-          const bottom = await progress();
-          assert(bottom >= top, 'Landing intro progress follows scroll down');
-          await page.evaluate(() => scrollTo(0, 0));
-          await page.waitForTimeout(120);
-          assert((await progress()) <= bottom, 'Landing intro progress reverses on scroll up');
+        if (name === 'landing') {
+          assert.equal(await page.locator('.ihd-landing-links > a').count(), 3, 'The landing has three footer links');
+          assert.equal(await page.locator('.ihd-ref a').count(), 1);
+          assert(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1), `landing is one screen at ${width}px`);
+          assert.equal(await page.evaluate(() => document.getAnimations().length), 0, 'Nothing moves on the landing');
+        }
+
+        if (name === 'component-catalogue') {
           const masthead = page.locator('[data-ihd-masthead]').first();
-          if (await masthead.count()) {
-            await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-            await page.waitForTimeout(120);
-            assert.equal(await masthead.getAttribute('data-ihd-away'), 'true');
-            await masthead.getByRole('link').first().focus();
-            await page.waitForFunction(() => {
-              const style = getComputedStyle(document.querySelector('[data-ihd-masthead]'));
-              return style.transform === 'none' || style.transform === 'matrix(1, 0, 0, 1, 0, 0)';
-            });
-            const headerTop = await masthead.evaluate(element => element.getBoundingClientRect().top);
-            assert(headerTop >= -1 && headerTop < 200, 'Focused masthead returns to view while scrolled away');
-            await page.evaluate(() => scrollTo(0, 0));
-            await page.waitForTimeout(120);
-            assert.equal(await masthead.getAttribute('data-ihd-away'), 'false');
-          }
+          await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+          await page.waitForFunction(() => document.querySelector('[data-ihd-masthead]').dataset.ihdAway === 'true');
+          await masthead.getByRole('link').first().focus();
+          await page.waitForFunction(() => {
+            const style = getComputedStyle(document.querySelector('[data-ihd-masthead]'));
+            return style.transform === 'none' || style.transform === 'matrix(1, 0, 0, 1, 0, 0)';
+          });
+          const headerTop = await masthead.evaluate(element => element.getBoundingClientRect().top);
+          assert(headerTop >= -1 && headerTop < 200, 'Focused masthead returns to view while scrolled away');
+          await page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); });
+          await page.waitForFunction(() => document.querySelector('[data-ihd-masthead]').dataset.ihdAway === 'false');
         }
 
         assert.deepEqual(network, [], 'Offline documents make no HTTP requests');

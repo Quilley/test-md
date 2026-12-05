@@ -75,7 +75,7 @@ More than three series is an error: split into several charts on one shared `max
 
 ## Tables and exact values
 
-Use native `table`, `caption`, scoped headers and text cells. Mark quantitative cells with `.ihd-number`; ordinary prose cells use Manrope. State units once in the appropriate header or caption. Align comparable numbers consistently and retain qualifiers.
+Use native `table`, `caption`, scoped headers and text cells. Mark quantitative cells with `.ihd-number`; ordinary prose cells use the sans. State units once in the appropriate header or caption. Align comparable numbers consistently and retain qualifiers.
 
 Reflow a small comparison into an equivalent labeled layout when row relationships remain clear. Preserve an intrinsically wide data table in a named, focusable `.ihd-table-wrap` when columns must be compared together. Do not convert every cell to a block and discard header relationships. Link long source names descriptively rather than displaying full unwieldy URLs.
 

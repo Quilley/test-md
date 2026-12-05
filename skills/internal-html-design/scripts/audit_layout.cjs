@@ -8,7 +8,7 @@ const widths = [320, 390, 488, 768, 1024, 1279, 1280, 1440];
 
 async function loadFonts(page) {
   await page.evaluate(async () => {
-    await Promise.all(['480 18px "IHD Serif"', 'italic 480 18px "IHD Serif"', '550 16px "IHD Sans"', '450 14px "IHD Mono"'].map(face => document.fonts.load(face)));
+    await Promise.all(['18px "IHD Serif"', 'italic 18px "IHD Serif"', '16px "IHD Sans"'].map(face => document.fonts.load(face)));
     await document.fonts.ready;
   });
 }
@@ -79,15 +79,6 @@ async function measurePage(page) {
       const r=el.getBoundingClientRect();
       if(r.width < 43.5 || r.height < 43.5) findings.push({kind:'small-control-target',text:describe(el),width:r.width,height:r.height});
     }
-    for(const p of [...document.querySelectorAll('p')].filter(visible)) {
-      if(p.children.length || p.textContent.length < 100 || getComputedStyle(p).textAlign !== 'justify') continue;
-      const node=p.firstChild;
-      if(!node || node.nodeType !== Node.TEXT_NODE) continue;
-      const words=[...node.textContent.matchAll(/\S+/g)], boxes=[];
-      for(const word of words){ const range=document.createRange();range.setStart(node,word.index);range.setEnd(node,word.index+word[0].length);boxes.push(range.getBoundingClientRect()); }
-      const threshold=parseFloat(getComputedStyle(p).fontSize)*.9;
-      if(boxes.some((box,i)=>i && Math.abs(box.top-boxes[i-1].top)<2 && box.left-boxes[i-1].right>threshold)) findings.push({kind:'wide-word-spacing',text:describe(p)});
-    }
     // Structure and palette checks. Duplicate IDs break aria references and sprite markers.
     const ids = new Map();
     for (const el of document.querySelectorAll('[id]')) ids.set(el.id, (ids.get(el.id) || 0) + 1);
@@ -109,7 +100,9 @@ async function measurePage(page) {
       const c = getComputedStyle(el);
       for (const prop of ['color', 'backgroundColor', 'borderTopColor', 'fill', 'stroke']) {
         const channels = rgb(c[prop] || '');
-        if (channels && Math.max(...channels) - Math.min(...channels) > 8 && !offInk.has(c[prop]))
+        // the design's two warm greys: navigation words and faint underlines
+        const warm = ['rgb(122, 114, 106)', 'rgb(185, 173, 161)'].includes(c[prop]);
+        if (channels && !warm && Math.max(...channels) - Math.min(...channels) > 8 && !offInk.has(c[prop]))
           offInk.set(c[prop], el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className ? '.' + el.className.split(' ')[0] : ''));
       }
     }
@@ -173,7 +166,7 @@ async function audit(input) {
       page.on('request',request=>{if(/^https?:/.test(request.url())) network.push(request.url());});
       await page.goto(pathToFileURL(report.input).href); await loadFonts(page);
       const measured=await measurePage(page);
-      for(const family of ['IHD Serif','IHD Sans','IHD Mono']) {
+      for(const family of ['IHD Serif','IHD Sans']) {
         if(!measured.fonts.some(face=>face.family.replace(/["']/g,'')===family && face.status==='loaded')) measured.failures.push({kind:'missing-local-font',family});
       }
       if(runtime.length) measured.failures.push({kind:'runtime-errors',messages:runtime});

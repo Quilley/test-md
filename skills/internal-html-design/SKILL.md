@@ -1,6 +1,6 @@
 ---
 name: internal-html-design
-description: Present explanations, documentation, interactive builds and landing pages as readable offline HTML, picture first, with Souvik's Sunday Essay Fuller design, when explicitly requested.
+description: Present explanations, documentation, interactive builds and landing pages as readable offline HTML, picture first, with the reading design of Souvik's site mindmodelmachines.com (Pagella and Gillius), when explicitly requested.
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,7 @@ Work from this installed directory. All references, assets and scripts are local
 
 ## Compose
 
-Read [the design foundation](references/design-system.md). Start with [the semantic shell](assets/starter.html) and reuse `assets/theme.css`. Sunday Essay Fuller uses Newsreader prose at **480**, Manrope headings, Geist Mono quantities, light paper and one ink. Exact values belong to shared CSS tokens.
+Read [the design foundation](references/design-system.md). Start with [the semantic shell](assets/starter.html) and reuse `assets/theme.css`. The design is that of mindmodelmachines.com without its branding: TeX Gyre Pagella for what is read, Gillius ADF for what is scanned, **one regular weight (never add bold)**, white paper, one ink, ragged text, and space instead of lines. Exact values belong to shared CSS tokens.
 
 State the reader's question and choose the smallest composition that answers it. Where the material holds a relationship, draw it first and let the prose explain the picture; prose-only is for material with no relationship. Series colour is black-derived only.
 
@@ -21,7 +21,7 @@ State the reader's question and choose the smallest composition that answers it.
 - **Document:** use the [visual essay](examples/source/visual-essay.html) or [evidence report](examples/source/evidence-report.html). For contents (a sticky rail on wide screens), glossary and source navigation, read [reading quality](references/reading-quality.md) and the [long document](examples/source/long-document.html).
 - **Visual explanation:** read [visual recipes](references/visual-recipes.md) for charts from data (bar, grouped, stacked, line, range, tornado, waterfall, slope, scatter, 2x2), processes, swimlanes, stock and flow, branches, timelines, callouts, comparisons and tables. The [data charts](examples/source/data-charts.html) example is a sizing story with every chart type; the [visual toolkit](examples/source/visual-toolkit.html) and the [system explainer](examples/source/system-explainer.html) contain other authored patterns. A figure must communicate a useful relationship; omit decorative plots.
 - **A figure no recipe covers:** read [the visual grammar](references/visual-grammar.md). Compose it from the primitive kit and keep its invariants.
-- **Build or landing:** read [composition recipes](references/compositions.md) for controls, guided steps, continuous motion and native-scroll compositions. Start with the [guided build](examples/source/guided-explainer.html) or [landing](examples/source/landing.html).
+- **Build or landing:** read [composition recipes](references/compositions.md) for controls, guided steps, continuous motion and the one-screen landing. Start with the [guided build](examples/source/guided-explainer.html) or [landing](examples/source/landing.html).
 - **Small components:** consult the [catalogue](examples/source/component-catalogue.html) only for needed notes, disclosures, figures, legends and controls.
 
 Read authored sources rather than rendered HTML containing embedded fonts. Open the rendered examples to judge appearance. Examples illustrate choices; their subject, branding and section count are not requirements.

@@ -1,4 +1,4 @@
-@font-face { font-family: 'IHD Serif'; src: url('fonts/newsreader-latin-200-800-normal.woff2') format('woff2'); font-style: normal; font-weight: 200 800; font-display: swap; }
-@font-face { font-family: 'IHD Serif'; src: url('fonts/newsreader-latin-200-800-italic.woff2') format('woff2'); font-style: italic; font-weight: 200 800; font-display: swap; }
-@font-face { font-family: 'IHD Sans'; src: url('fonts/manrope-latin-200-800-normal.woff2') format('woff2'); font-style: normal; font-weight: 200 800; font-display: swap; }
-@font-face { font-family: 'IHD Mono'; src: url('fonts/geist-mono-latin-wght-normal.woff2') format('woff2'); font-style: normal; font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'IHD Serif'; src: url('fonts/pagella.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'IHD Serif'; src: url('fonts/pagella-italic.woff2') format('woff2'); font-style: italic; font-weight: 400; font-display: swap; }
+/* Gillius is drawn at 104% so its lowercase stands level with Pagella's. */
+@font-face { font-family: 'IHD Sans'; src: url('fonts/sans.woff2') format('woff2'); font-style: normal; font-weight: 400; size-adjust: 104%; font-display: swap; }

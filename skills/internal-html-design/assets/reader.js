@@ -68,11 +68,9 @@
   });
 
   const headers = [...document.querySelectorAll('[data-ihd-masthead]')];
-  const landings = [...document.querySelectorAll('[data-ihd-landing]')].filter(root => root.querySelector('[data-ihd-wordmark]'));
-  if (headers.length || landings.length) {
+  if (headers.length) {
     let frame = 0;
     let lastY = window.scrollY;
-    let geometry = [];
     let headerHeight = 0;
     function update() {
       frame = 0;
@@ -81,22 +79,15 @@
         headers.forEach(header => { header.dataset.ihdAway = String(y > headerHeight * 2 && y > lastY); });
         lastY = y;
       }
-      geometry.forEach(({ root, top, range }) => {
-        const progress = Math.max(0, Math.min(1, (y - top) / range));
-        root.style.setProperty('--ihd-intro-progress', reduced.matches ? '0' : String(progress));
-        root.dataset.ihdScrolled = String(progress > 0);
-      });
     }
     function schedule() { if (!frame) frame = requestAnimationFrame(update); }
     function measure() {
       headerHeight = Math.max(0, ...headers.map(header => header.offsetHeight));
-      geometry = landings.map(root => ({ root, top: root.getBoundingClientRect().top + window.scrollY, range: Math.max(1, window.innerHeight * .65) }));
       schedule();
     }
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', measure, { passive: true });
     window.addEventListener('pageshow', measure);
-    reduced.addEventListener('change', schedule);
     if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
     document.fonts.ready.then(measure);
     measure();

@@ -45,7 +45,7 @@ If a bespoke figure fails an invariant, simplify the figure. If an exception is 
 | `.ihd-edge`, `.ihd-edge--opposite`, `.ihd-edge--block` | Arrows: closed head for a cause that raises, open head and dashes for one that lowers, bar for one that stops |
 | `.ihd-shape`, `.ihd-shape--tint`, `.ihd-hatch` | Plain, quiet and hatched regions; hatch marks a limit or a level |
 | `.ihd-quiet`, `.ihd-emph` | One step lighter, one step heavier |
-| `.ihd-chart-label`, `.ihd-chart-value` | Sans labels and monospaced numbers at 16px |
+| `.ihd-chart-label`, `.ihd-chart-value` | Sans labels and equal-width serif numbers at 16px |
 | `.ihd-pin` | Numbered square pin placed by `--x` and `--y` percentages |
 | `.ihd-ball` with `#ihd-h-0` to `#ihd-h-4` | Rating balls from empty to full, always beside the word |
 

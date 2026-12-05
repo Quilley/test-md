@@ -30,14 +30,13 @@ class InliningTests(unittest.TestCase):
         result = INLINE.assemble(SOURCE)
         self.assertIn('<h1>Keep this writing.</h1>', result)
         self.assertNotIn('<!-- ihd:', result)
-        self.assertGreaterEqual(result.count('data:font/woff2;base64,'), 4)
+        self.assertGreaterEqual(result.count('data:font/woff2;base64,'), 3)
         self.assertNotRegex(result, r'url\([\'"]?(?:https?:|fonts/)')
-        for alias in ('IHD Serif', 'IHD Sans', 'IHD Mono'):
+        for alias in ('IHD Serif', 'IHD Sans'):
             self.assertIn(alias, result)
         default_faces = (ROOT / 'assets/fonts.css').read_text()
-        self.assertIn('newsreader-', default_faces)
-        self.assertIn('manrope-', default_faces)
-        self.assertIn('geist-mono-', default_faces)
+        for name in ('pagella.woff2', 'pagella-italic.woff2', 'sans.woff2'):
+            self.assertIn(name, default_faces)
         # Font provenance is carried with the embedded CSS for a saved HTML file.
         comments = re.findall(r'/\*.*?\*/', result, re.S)
         self.assertTrue(any(re.search(r'licen[cs]', comment, re.I) for comment in comments))
@@ -98,7 +97,7 @@ class InliningTests(unittest.TestCase):
         command = [sys.executable, str(ROOT / 'scripts/inline.py'), str(source), str(output)]
         result = subprocess.run(command, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn('Newsreader', output.read_text())
+        self.assertIn('MMM Pagella', output.read_text())
         output.unlink()
         result = subprocess.run(command + ['--font-css', str(self.faces)], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)

@@ -16,8 +16,9 @@ import sys
 from pathlib import Path
 
 W = 640
-MONO = 9.6      # px per character, Geist Mono at 16px
-SANS = 10.0     # px per character, Manrope at 16px, rounded up so labels never overrun
+# px per character at 16px, measured in Chromium and rounded up so labels never overrun
+FIGURE = 9.4    # values: Pagella (equal-width digits are 8; $, % and + are wider)
+SANS = 9.5      # labels: Gillius at 104%
 MINUS = '−'
 SERIES = (
     ('ihd-s1', '', 'ihd-m-circle'),
@@ -72,8 +73,8 @@ def fmt(spec, value, signed=False):
     return sign + spec.get('prefix', '') + num(abs(value)).replace(MINUS, '') + spec.get('suffix', '')
 
 
-def tw(text, mono=False):
-    return len(str(text)) * (MONO if mono else SANS)
+def tw(text, value=False):
+    return len(str(text)) * (FIGURE if value else SANS)
 
 
 def wrap(text, width):
@@ -316,7 +317,7 @@ def r_range(spec):
         g.append(marker('ihd-m-diamond', sx(it['base']), cy, 'ihd-s1', 18))
         g.append(text(sx(it['low']) - 12, cy + 5, fmt(spec, it['low']), 'ihd-chart-value', 'end'))
         g.append(text(sx(it['high']) + 12, cy + 5, fmt(spec, it['high']), 'ihd-chart-value'))
-        g.append(text(sx(it['base']), cy - 16, fmt(spec, it['base']), 'ihd-chart-value', 'middle', ' style="font-weight:650"'))
+        g.append(text(sx(it['base']), cy - 16, fmt(spec, it['base']), 'ihd-chart-value', 'middle'))
         y += 64
     axis_y = y + 4
     g.append(f'<path class="ihd-axis" d="M{x0} {axis_y}H{x1}"/>')
@@ -365,7 +366,7 @@ def r_tornado(spec):
                 g.append(lbl)
         y += 76
     g.append(f'<path class="ihd-axis" d="M{sx(base):.1f} {top_y}V{y - 12}"/>')
-    g.append(text(sx(base), top_y - 8, f'Base {fmt(spec, base)}', 'ihd-chart-label', 'middle', ' style="font-weight:650"'))
+    g.append(text(sx(base), top_y - 8, f'Base {fmt(spec, base)}', 'ihd-chart-label', 'middle'))
     axis_y = y
     g.append(f'<path class="ihd-axis" d="M{x0} {axis_y}H{x1}"/>')
     for t in ticks:

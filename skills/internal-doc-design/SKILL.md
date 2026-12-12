@@ -13,7 +13,7 @@ Where another skill, a connector guide or a format's default disagrees about loo
 
 - White page, ink #191919. Grey #5d5d5d for the date, table heads and captions; #373737 for quotes. No other colour, no dark mode.
 - One weight, regular. Never bold. Size and space make a title; italic for the rare stress.
-- Serif for what is read: Pagella, else Palatino. Sans for what is scanned (date, table heads, captions): Gillius, else Gill Sans.
+- Two faces, always both. Serif for what is read (title, text, lists, table cells): Pagella, else Palatino. Sans for what is scanned (section names, date, table heads, captions, list numbers, words in figures): Gillius, else Gill Sans. Reading text is never sans.
 - The title is twice the text size, a section name 19/15 of it, small type 13/15. Line height 1.5, about 65 characters a line.
 - Space separates: no rules, borders, boxes, callouts, badges, icons or emoji.
 - Ragged right, left aligned. No justification, capitals or letter-spacing.
@@ -40,10 +40,10 @@ The docs connector says how to make the calls; this says how the doc looks. Righ
 ```
 update(ref={"object":"project","id":"DOC_ID"}, payload={"kind":"patch","patch":[
   {"op":"set","path":["display","textFont"],"value":"serif"},
-  {"op":"set","path":["display","headingFont"],"value":"serif"}]})
+  {"op":"set","path":["display","headingFont"],"value":"sans"}]})
 ```
 
-A Claude Doc cannot load Pagella or Gillius, so its serif stands in. Sections are `##`. No bold, colour, highlight or `---`. In a chart or diagram, words are `var(--cds-text-primary)`, marks `var(--cds-chart-muted)`, with no accent colour and no weight above 400. Leave page width and text size alone.
+A Claude Doc cannot load Pagella or Gillius, so its serif and sans stand in. It has one face for all headings, so the title is sans there too. Sections are `##`. No bold, colour, highlight or `---`. In a chart or diagram, words are `var(--cds-text-primary)`, marks `var(--cds-chart-muted)`, with no accent colour and no weight above 400. Leave page width and text size alone.
 
 ### HTML
 
@@ -74,7 +74,7 @@ Build the HTML and print it.
 
 ### Word, slides, spreadsheets, anything else
 
-Text in Palatino Linotype 11pt at 1.5 spacing, title 22pt, section names 14pt. Date, table heads and captions in Gill Sans MT 9.5pt, #5d5d5d. Ink #191919. No bold, theme colours, fills or borders. Slides: text 20pt, title 40pt, one idea a slide.
+Text in Palatino Linotype 11pt at 1.5 spacing, title 22pt. Section names in Gill Sans MT 14pt; date, table heads and captions in Gill Sans MT 9.5pt, #5d5d5d. Ink #191919. No bold, theme colours, fills or borders. Slides: text 20pt, title 40pt, one idea a slide.
 
 ## Before handing over
 

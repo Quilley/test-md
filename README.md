@@ -28,6 +28,7 @@ This repository packages a set of collaborative planning skills for Claude Code,
 | `triage` | Move issues and external PRs through triage roles, verify them, and write agent-ready briefs. Needs `setup-matt-pocock-skills`, `domain-modeling` and `grilling`. |
 | `improve-codebase-architecture` | Find deepening opportunities in a codebase, present them as an HTML report, then grill through the one you pick. Needs `codebase-design`, `domain-modeling` and `grilling`. |
 | `internal-html-design` | Present explanations, documentation, builds and landing pages as offline HTML, picture first, in Souvik's visual design. Self-contained, with a contents rail, a primitive kit, a chart builder that draws figures from data, and a layout audit. Manual only. |
+| `internal-doc-design` | The look of mindmodelmachines.com for any document Claude writes: Claude Doc, HTML, PDF, Word or slides. One rulebook, one stylesheet, one build script. Loads on its own. |
 | `teach-bottom-up` | Teach a topic from its prerequisites, as a stepped page, a plain page, a Claude Doc, or chat. |
 | `start-repo` | Set up a repo for Claude Code, Codex and other AGENTS.md tools, with plan and ship folders and the hooks that keep them current. |
 
@@ -44,7 +45,7 @@ skills_dir="$claude_home/skills"
 backup="$claude_home/skill-backups/planning-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$skills_dir" "$claude_home/skill-backups"
 mkdir "$backup"
-names="grilling grill-me grill-with-docs wayfinder research prototype domain-modeling to-spec to-tickets implement implement-spec tdd code-review codebase-design expert recap setup-matt-pocock-skills first souvik triage improve-codebase-architecture internal-html-design teach-bottom-up start-repo"
+names="grilling grill-me grill-with-docs wayfinder research prototype domain-modeling to-spec to-tickets implement implement-spec tdd code-review codebase-design expert recap setup-matt-pocock-skills first souvik triage improve-codebase-architecture internal-html-design internal-doc-design teach-bottom-up start-repo"
 for name in $names; do
   current="$skills_dir/$name"
   if [ -e "$current" ] || [ -L "$current" ]; then
